@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingClocks — Mindset & Pre-Trade Test</title>
+  <style>
+    :root {
+      --bg-main: #191919;
+      --bg-card: #202020;
+      --bg-card-hover: #242424;
+      --bg-subtle: #272727;
+      --bg-input: #161616;
+      --border-color: #2f2f2f;
+      --text-primary: #ebebeb;
+      --text-secondary: #9b9b9b;
+      --text-muted: #6e6e6e;
+      --title-red: #ff7369;
+      --green: #3fb950;
+      --green-glow: rgba(63, 185, 80, 0.35);
+      --amber: #e3b341;
+      --blue: #58a6ff;
+      --red: #f85149;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Kufi Arabic", "Segoe UI Arabic", Tahoma, sans-serif;
+      min-height: 100vh;
+      padding: 20px 24px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--title-red);
+      letter-spacing: -0.02em;
+    }
+
+    .clock-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .date-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .live-time {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tz-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Card Panel */
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--text-primary);
+      background-color: #2e2e2e;
+      border-color: #3d3d3d;
+    }
+
+    /* Mindset Rules List */
+    .mindset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mindset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .mindset-row:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .mindset-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .mindset-num {
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 20px;
+    }
+
+    .mindset-text {
+      color: var(--text-primary);
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 6px;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .mindset-row:hover .delete-btn,
+    .attempt-row:hover .delete-btn {
+      opacity: 1;
+    }
+
+    .delete-btn:hover {
+      color: var(--red);
+      background-color: rgba(248, 81, 73, 0.12);
+    }
+
+    /* Add Bar */
+    .add-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .text-input {
+      flex: 1;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--blue);
+    }
+
+    .text-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .add-btn {
+      background-color: rgba(88, 166, 255, 0.15);
+      color: var(--blue);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background-color: rgba(88, 166, 255, 0.24);
+    }
+
+    /* Test Section — Summary Strip */
+    .test-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .test-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .overall-bar-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background-color: #2c2c2c;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--green);
+      border-radius: 999px;
+      transition: width 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .progress-fill.ready {
+      box-shadow: 0 0 12px var(--green-glow);
+    }
+
+    /* Attempt Cards with Precision Slider */
+    .attempts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .attempt-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 14px;
+      align-items: center;
+    }
+
+    .attempt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .attempt-name-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .attempt-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .attempt-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .verdict-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .v-bad {
+      background: rgba(248, 81, 73, 0.16);
+      color: var(--red);
+    }
+
+    .v-mid {
+      background: rgba(227, 179, 65, 0.16);
+      color: var(--amber);
+    }
+
+    .v-good {
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--green);
+    }
+
+    .slider-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"].precision-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #363636;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].precision-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      border: 2px solid var(--blue);
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].precision-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].precision-slider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      border: 2px solid var(--blue);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      min-width: 44px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <h1 class="brand-title">Readiness Gate</h1>
+      <div class="clock-bar">
+        <span class="date-text" id="headerDate">—</span>
+        <span class="live-time" id="headerTime">—</span>
+        <span class="tz-pill" id="headerTz">LOCAL</span>
+      </div>
+    </header>
+
+    <!-- Mindset Section -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-title">Mindset</span>
+          <span class="count-pill" id="mindsetCount">0 قواعد</span>
+        </div>
+        <button class="reset-btn" type="button" id="restoreDefaultRulesBtn" title="استعادة القواعد الافتراضية">
+          ↺ استعادة الافتراضي
+        </button>
+      </div>
+
+      <div class="mindset-list" id="mindsetList"></div>
+
+      <form class="add-form" id="addRuleForm">
+        <input
+          type="text"
+          class="text-input"
+          id="newRuleInput"
+          placeholder="أضف قاعدة جديدة إلى Mindset..."
+          autocomplete="off"
+        />
+        <button type="submit" class="add-btn">+ إضافة قاعدة</button>
+      </form>
+    </section>
+
+    <!-- Test Section: Pre-Trade Drill Accuracy -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-title">Test — تدريب ما قبل التداول</span>
+          <span class="count-pill" id="attemptsCount">10 محاولات</span>
+        </div>
+        <button class="reset-btn" type="button" id="resetAttemptsBtn" title="إعادة جميع المحاولات إلى 0%">
+          ↺ ريسيت التدريب (0%)
+        </button>
+      </div>
+
+      <div class="test-summary">
+        <div class="stat-box">
+          <div class="stat-label">الدقة النهائية للتدريب</div>
+          <div class="stat-value" id="finalAccuracyVal">0%</div>
+          <div class="stat-sub" id="accuracyStatusSub" style="color: var(--red);">بداية التدريب — اسحب المؤشرات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">المحاولات المتقنة (≥ 80%)</div>
+          <div class="stat-value" id="goodCountVal">0 / 10</div>
+          <div class="stat-sub" style="color: var(--text-secondary);">الهدف: إتقان معظم المحاولات قبل الدخول</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">أقل محاولة دقة</div>
+          <div class="stat-value" id="lowestAttemptVal">0%</div>
+          <div class="stat-sub" id="lowestAttemptName" style="color: var(--text-secondary);">—</div>
+        </div>
+      </div>
+
+      <div class="overall-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="overallAccuracyFill"></div>
+        </div>
+      </div>
+
+      <div class="attempts-list" id="attemptsList"></div>
+
+      <form class="add-form" id="addAttemptForm">
+        <input
+          type="text"
+          class="text-input"
+          id="newAttemptInput"
+          placeholder="أضف محاولة تدريب جديدة (مثال: اختبار كسر كاذب في جلسة لندن)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="add-btn">+ إضافة محاولة</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_MINDSET_KEY = "tc_mindset_rules_v1";
+    const STORAGE_ATTEMPTS_KEY = "tc_pretrade_drill_v1";
+
+    const DEFAULT_RULES = [
+      "الحد اليومي: 3 صفقات كحد أقصى",
+      "الخسائر المتتالية: خسارتان = توقف ومراجعة",
+      "المخاطرة: ثابتة ومحددة مسبقاً",
+      "العائد للمخاطرة: 1:2 كحد أدنى، إلا بخطة خروج موثقة",
+      "لا صفقة إجبارية: عدم اكتمال الشروط يعني NO TRADE.",
+      "وقف الخسارة: ممنوع توسيعه بعد الدخول",
+      "مطاردة السعر: ممنوعة بعد فوات الدخول",
+      "تعويض الخسائر: ممنوع مضاعفة حجم الصفقة",
+      "الانضباط: لا تغيّر خطتك أثناء الصفقة بدافع الخوف أو الطمع"
+    ];
+
+    const DEFAULT_ATTEMPTS = Array.from({ length: 10 }, (_, idx) => ({
+      id: `att-${idx + 1}`,
+      label: `محاولة التدريب #${idx + 1}`,
+      accuracy: 0
+    }));
+
+    let rules = loadRules();
+    let attempts = loadAttempts();
+
+    function loadRules() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MINDSET_KEY);
+        if (!raw) return [...DEFAULT_RULES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_RULES];
+      } catch {
+        return [...DEFAULT_RULES];
+      }
+    }
+
+    function loadAttempts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ATTEMPTS_KEY);
+        if (!raw) return DEFAULT_ATTEMPTS.map(x => ({ ...x }));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : DEFAULT_ATTEMPTS.map(x => ({ ...x }));
+      } catch {
+        return DEFAULT_ATTEMPTS.map(x => ({ ...x }));
+      }
+    }
+
+    function saveRules() {
+      localStorage.setItem(STORAGE_MINDSET_KEY, JSON.stringify(rules));
+    }
+
+    function saveAttempts() {
+      localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(attempts));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function format12h(date, withSeconds = false) {
+      return date.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: withSeconds ? "2-digit" : undefined,
+        hour12: true
+      });
+    }
+
+    function getLocalTzShort() {
+      try {
+        const parts = Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date());
+        const tzPart = parts.find(p => p.type === "timeZoneName");
+        return tzPart ? tzPart.value : "LOCAL";
+      } catch {
+        return "LOCAL";
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("headerDate").textContent = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      document.getElementById("headerTime").textContent = format12h(now, true);
+      document.getElementById("headerTz").textContent = getLocalTzShort();
+    }
+
+    function getAccuracyTag(val) {
+      if (val >= 80) return { label: `Good · ${val}%`, cls: "v-good" };
+      if (val >= 50) return { label: `Mid · ${val}%`, cls: "v-mid" };
+      return { label: `Bad · ${val}%`, cls: "v-bad" };
+    }
+
+    function renderMindset() {
+      const list = document.getElementById("mindsetList");
+      document.getElementById("mindsetCount").textContent = `${rules.length} قواعد`;
+
+      if (!rules.length) {
+        list.innerHTML = `<div style="color: var(--text-muted); font-size: 12.5px; padding: 8px 10px;">لا توجد قواعد حالياً — أضف قاعدة جديدة بالأسفل.</div>`;
+        return;
+      }
+
+      list.innerHTML = rules.map((rule, idx) => `
+        <div class="mindset-row">
+          <div class="mindset-left">
+            <span class="mindset-num">${idx + 1}.</span>
+            <span class="mindset-text">${escapeHtml(rule)}</span>
+          </div>
+          <button
+            type="button"
+            class="delete-btn"
+            onclick="deleteRule(${idx})"
+            title="حذف القاعدة"
+            aria-label="حذف القاعدة"
+          >✕</button>
+        </div>
+      `).join("");
+    }
+
+    function updateSummaryOnly() {
+      const total = attempts.length;
+      document.getElementById("attemptsCount").textContent = `${total} محاولات`;
+
+      if (!total) {
+        document.getElementById("finalAccuracyVal").textContent = "0%";
+        document.getElementById("goodCountVal").textContent = "0 / 0";
+        document.getElementById("lowestAttemptVal").textContent = "0%";
+        document.getElementById("lowestAttemptName").textContent = "—";
+        document.getElementById("overallAccuracyFill").style.width = "0%";
+        document.getElementById("accuracyStatusSub").textContent = "أضف محاولات لبدء التدريب";
+        document.getElementById("accuracyStatusSub").style.color = "var(--text-secondary)";
+        return;
+      }
+
+      const sum = attempts.reduce((acc, item) => acc + Number(item.accuracy || 0), 0);
+      const avg = Math.round(sum / total);
+      const goodCount = attempts.filter(item => Number(item.accuracy || 0) >= 80).length;
+
+      let lowest = attempts[0];
+      for (const item of attempts) {
+        if (Number(item.accuracy || 0) < Number(lowest.accuracy || 0)) {
+          lowest = item;
+        }
+      }
+
+      document.getElementById("finalAccuracyVal").textContent = `${avg}%`;
+      document.getElementById("goodCountVal").textContent = `${goodCount} / ${total}`;
+      document.getElementById("lowestAttemptVal").textContent = `${Number(lowest.accuracy || 0)}%`;
+      document.getElementById("lowestAttemptName").textContent = lowest.label;
+
+      const fill = document.getElementById("overallAccuracyFill");
+      fill.style.width = `${avg}%`;
+      fill.classList.toggle("ready", avg >= 80);
+
+      const sub = document.getElementById("accuracyStatusSub");
+      if (avg >= 80) {
+        sub.textContent = "دقة عالية — جاهز لتطبيق الخطة";
+        sub.style.color = "var(--green)";
+      } else if (avg >= 50) {
+        sub.textContent = "دقة متوسطة — راجع المحاولات الأضعف";
+        sub.style.color = "var(--amber)";
+      } else {
+        sub.textContent = "دقة منخفضة — واصل التدريب قبل الدخول";
+        sub.style.color = "var(--red)";
+      }
+    }
+
+    function renderAttempts() {
+      const list = document.getElementById("attemptsList");
+      if (!attempts.length) {
+        list.innerHTML = `<div style="color: var(--text-muted); font-size: 12.5px; padding: 8px 4px;">لا توجد محاولات تدريب حالياً — أضف محاولة من الأسفل.</div>`;
+        updateSummaryOnly();
+        return;
+      }
+
+      list.innerHTML = attempts.map((att, idx) => {
+        const val = Number(att.accuracy || 0);
+        const tag = getAccuracyTag(val);
+        return `
+          <div class="attempt-row" id="row-${att.id}">
+            <div class="attempt-top">
+              <div class="attempt-name-group">
+                <span class="attempt-badge">#${idx + 1}</span>
+                <span class="attempt-title">${escapeHtml(att.label)}</span>
+              </div>
+              <span class="verdict-pill ${tag.cls}" id="verdict-${att.id}">${tag.label}</span>
+            </div>
+            <button
+              type="button"
+              class="delete-btn"
+              onclick="deleteAttempt('${att.id}')"
+              title="حذف المحاولة"
+              aria-label="حذف المحاولة"
+            >✕</button>
+            <div class="slider-wrap">
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="${val}"
+                class="precision-slider"
+                oninput="onSliderInput('${att.id}', this.value)"
+              />
+              <span class="slider-val" id="val-${att.id}">${val}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateSummaryOnly();
+    }
+
+    function onSliderInput(id, rawVal) {
+      const val = Math.max(0, Math.min(100, Number(rawVal)));
+      const item = attempts.find(a => a.id === id);
+      if (!item) return;
+      item.accuracy = val;
+      saveAttempts();
+
+      const tag = getAccuracyTag(val);
+      const pill = document.getElementById(`verdict-${id}`);
+      if (pill) {
+        pill.textContent = tag.label;
+        pill.className = `verdict-pill ${tag.cls}`;
+      }
+      const valEl = document.getElementById(`val-${id}`);
+      if (valEl) {
+        valEl.textContent = `${val}%`;
+      }
+
+      updateSummaryOnly();
+    }
+
+    function deleteRule(index) {
+      rules.splice(index, 1);
+      saveRules();
+      renderMindset();
+    }
+
+    function deleteAttempt(id) {
+      attempts = attempts.filter(a => a.id !== id);
+      saveAttempts();
+      renderAttempts();
+    }
+
+    document.getElementById("addRuleForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("newRuleInput");
+      const val = input.value.trim();
+      if (!val) return;
+      rules.push(val);
+      input.value = "";
+      saveRules();
+      renderMindset();
+    });
+
+    document.getElementById("restoreDefaultRulesBtn").addEventListener("click", () => {
+      rules = [...DEFAULT_RULES];
+      saveRules();
+      renderMindset();
+    });
+
+    document.getElementById("addAttemptForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("newAttemptInput");
+      const val = input.value.trim();
+      if (!val) return;
+      attempts.push({
+        id: `att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        label: val,
+        accuracy: 0
+      });
+      input.value = "";
+      saveAttempts();
+      renderAttempts();
+    });
+
+    document.getElementById("resetAttemptsBtn").addEventListener("click", () => {
+      attempts = attempts.map(a => ({ ...a, accuracy: 0 }));
+      saveAttempts();
+      renderAttempts();
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderMindset();
+    renderAttempts();
+  </script>
+</body>
+</html>
